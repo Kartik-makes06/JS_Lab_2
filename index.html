@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendTech // Premium Shop & Bill Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <div class="logo-text">
+                    <h1>TrendTech</h1>
+                    <p>Smart Shop & Billing Hub</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <span class="status-indicator"></span> Live Catalog
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Panel: Product Catalog -->
+            <section class="shop-panel">
+                <div class="panel-header">
+                    <h2>Trending Gadgets</h2>
+                    <span class="badge">4 Items Available</span>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Card 1: Headphones -->
+                    <div class="product-card" id="card-headphones">
+                        <div class="product-img-wrapper">
+                            <img src="images/headphones.png" alt="AuraSound Max Headphones" class="product-image">
+                            <span class="product-tag">Best Seller</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-val">(4.9)</span>
+                            </div>
+                            <h3 class="product-name">AuraSound Max Wireless</h3>
+                            <p class="product-desc">Hybrid active noise cancellation headphones.</p>
+                            <div class="price-row">
+                                <span class="currency">₹</span>
+                                <span class="price-val" id="price-headphones">7999</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn minus" onclick="adjustPredefinedQty('headphones', -1)">-</button>
+                                <input type="number" id="qty-headphones" class="qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus" onclick="adjustPredefinedQty('headphones', 1)">+</button>
+                            </div>
+                            <button class="add-to-bill-btn" onclick="addPredefinedToBill('headphones', 'AuraSound Max Wireless', 7999)">
+                                Add to Bill
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Smartwatch -->
+                    <div class="product-card" id="card-smartwatch">
+                        <div class="product-img-wrapper">
+                            <img src="images/smartwatch.png" alt="PulseFit Active Smartwatch" class="product-image">
+                            <span class="product-tag">New</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-val">(4.5)</span>
+                            </div>
+                            <h3 class="product-name">PulseFit Active Smartwatch</h3>
+                            <p class="product-desc">AMOLED display fitness and health tracker.</p>
+                            <div class="price-row">
+                                <span class="currency">₹</span>
+                                <span class="price-val" id="price-smartwatch">3499</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn minus" onclick="adjustPredefinedQty('smartwatch', -1)">-</button>
+                                <input type="number" id="qty-smartwatch" class="qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus" onclick="adjustPredefinedQty('smartwatch', 1)">+</button>
+                            </div>
+                            <button class="add-to-bill-btn" onclick="addPredefinedToBill('smartwatch', 'PulseFit Active Smartwatch', 3499)">
+                                Add to Bill
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Speaker -->
+                    <div class="product-card" id="card-speaker">
+                        <div class="product-img-wrapper">
+                            <img src="images/speaker.png" alt="NeoBoom Bluetooth Speaker" class="product-image">
+                            <span class="product-tag">Trending</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-val">(4.8)</span>
+                            </div>
+                            <h3 class="product-name">NeoBoom Bluetooth Speaker</h3>
+                            <p class="product-desc">Cylindrical design with deep bass & RGB glow.</p>
+                            <div class="price-row">
+                                <span class="currency">₹</span>
+                                <span class="price-val" id="price-speaker">2499</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn minus" onclick="adjustPredefinedQty('speaker', -1)">-</button>
+                                <input type="number" id="qty-speaker" class="qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus" onclick="adjustPredefinedQty('speaker', 1)">+</button>
+                            </div>
+                            <button class="add-to-bill-btn" onclick="addPredefinedToBill('speaker', 'NeoBoom Speaker', 2499)">
+                                Add to Bill
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Keyboard -->
+                    <div class="product-card" id="card-keyboard">
+                        <div class="product-img-wrapper">
+                            <img src="images/keyboard.png" alt="CyberKey Mechanical Keyboard" class="product-image">
+                            <span class="product-tag">Pro Gaming</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-val">(4.7)</span>
+                            </div>
+                            <h3 class="product-name">CyberKey RGB Keyboard</h3>
+                            <p class="product-desc">Tactile mechanical switches with dynamic backlights.</p>
+                            <div class="price-row">
+                                <span class="currency">₹</span>
+                                <span class="price-val" id="price-keyboard">4999</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <div class="qty-selector">
+                                <button class="qty-btn minus" onclick="adjustPredefinedQty('keyboard', -1)">-</button>
+                                <input type="number" id="qty-keyboard" class="qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus" onclick="adjustPredefinedQty('keyboard', 1)">+</button>
+                            </div>
+                            <button class="add-to-bill-btn" onclick="addPredefinedToBill('keyboard', 'CyberKey RGB Keyboard', 4999)">
+                                Add to Bill
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Billing Calculator -->
+            <section class="calculator-panel">
+                <div class="panel-header">
+                    <h2>Bill Calculator</h2>
+                    <span class="badge badge-accent">Receipt View</span>
+                </div>
+
+                <!-- Custom Item Form -->
+                <div class="custom-item-section">
+                    <h3>Add Custom Item</h3>
+                    <div class="custom-inputs">
+                        <div class="input-group">
+                            <label for="custom-product">Product Name</label>
+                            <input type="text" id="custom-product" placeholder="e.g., Wireless Mouse">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="custom-price">Price (₹)</label>
+                                <input type="number" id="custom-price" placeholder="Price" min="1">
+                            </div>
+                            <div class="input-group">
+                                <label for="custom-quantity">Quantity</label>
+                                <input type="number" id="custom-quantity" placeholder="Qty" min="1" value="1">
+                            </div>
+                        </div>
+                        <button id="custom-add-btn" class="btn-primary" onclick="addCustomItem()">Add Custom Item</button>
+                    </div>
+                </div>
+
+                <!-- Bill Receipt Table -->
+                <div class="receipt-section">
+                    <h3>Billing Items</h3>
+                    <div class="table-container">
+                        <table class="receipt-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="billBody">
+                                <!-- Dynamic Items Go Here -->
+                                <tr id="empty-row">
+                                    <td colspan="5" class="empty-message">No items in the bill yet. Click "Add to Bill" above or add a custom item.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="billing-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>₹ <span id="subtotal">0.00</span></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>GST (18%):</span>
+                        <span>₹ <span id="gst">0.00</span></span>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="summary-row grand-total-row">
+                        <span>Grand Total:</span>
+                        <span>₹ <span id="grandTotal">0.00</span></span>
+                    </div>
+                </div>
+
+                <!-- Control Actions -->
+                <div class="billing-actions">
+                    <button id="clear-bill-btn" class="btn-danger" onclick="clearBill()">Clear Bill</button>
+                    <button id="checkout-btn" class="btn-success" onclick="checkoutBill()">Checkout Receipt</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
